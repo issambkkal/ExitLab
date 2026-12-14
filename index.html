@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ExitLab | Solana liquidity replay</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0d1017;color:#f4f5f9;font:16px/1.55 Arial,sans-serif}main{max-width:1300px;margin:auto}svg{display:block;width:100%;user-select:none}svg text{line-height:normal}
+[data-act],a,button{cursor:pointer}a{color:#bafa73}[data-slide]{cursor:ew-resize;touch-action:none}[data-act]:hover rect{stroke:white}:focus-visible{outline:2px solid white}
+dialog{color:inherit;background:#161923;max-width:min(94vw,890px);width:100%;border:1px solid #313643;border-radius:16px;padding:24px;overflow-wrap:anywhere}dialog::backdrop{background:#050711cc}
+button{background:#bafa73;border:0;padding:10px 18px;border-radius:8px;font-weight:bold;float:right}h2{margin:0}table{width:100%;font-size:14px;border-collapse:collapse;text-align:right}td,th{white-space:nowrap;padding:9px;border-bottom:1px solid #313643}th{color:#bafa73}#note{position:fixed;bottom:8px;left:50%;transform:translateX(-50%);background:#313643;padding:12px 18px;border-radius:8px}#note:empty{display:none}
+</style></head><body><main id="app" aria-label="ExitLab historical liquidity simulator"></main>
+<dialog id="detail"><button onclick="this.parentNode.close()">Close</button><article></article></dialog><div id="note" role="status"></div>
+<script src="snapshot.js"></script><script src="engine.js"></script><script src="view.js"></script><script src="app.js"></script>
+</body></html>

@@ -1,0 +1,17 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict')
+const article={},element={querySelector:()=>article,showModal(){}}
+const ctx=vm.createContext({window:{},innerWidth:1200,document:{querySelector:()=>element},clearTimeout(){},setTimeout(){}})
+for(const name of ['snapshot','engine','view','app'])vm.runInContext(fs.readFileSync(name+'.js','utf8'),ctx)
+function run(code){return vm.runInContext(code,ctx)}
+assert.match(element.innerHTML,/61.6%/)
+run("action('worst')")
+assert.match(element.innerHTML,/52.3%/)
+run("action('latest');action('apply')")
+assert.match(element.innerHTML,/282 of 313/)
+run("action('source')")
+assert.match(article.innerHTML,/SOL\/USD/)
+run("action('pool1');action('h6');action('ledger')")
+assert.equal(article.innerHTML.split('<tr>').length,8)
+run("action('reset');innerWidth=400;paint()")
+assert.match(element.innerHTML,/524 1520/)
+console.log('UI actions passed in Node with a minimal DOM stub')
